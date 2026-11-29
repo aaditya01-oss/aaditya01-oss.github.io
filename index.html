@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aaditya Ghimire · AI Engineer · LLM Systems and Security</title>
+<title>Aaditya Ghimire · AI Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;800&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@ h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;letter-spacing:-.03em;max-
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
 .btn.primary:hover{opacity:.9;color:var(--surface)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:52px;border-top:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:28px;border-top:1px solid var(--line)}
 .facts div{padding:18px 16px 0 0}
 .facts b{display:block;font-family:var(--head);font-size:1.55rem;letter-spacing:-.02em}
 .facts span{font-size:.88rem;color:var(--muted)}
@@ -53,6 +53,7 @@ p{margin:0 0 14px;max-width:68ch}
 .flow li.gate{border-color:var(--accent);background:var(--accent-soft)}
 .note{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:18px 20px;margin:26px 0;max-width:none}
 .note b{font-family:var(--head)}
+.caps{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.caps li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem;line-height:1.5}.caps b{display:block;font-family:var(--head);margin-bottom:2px}
 .ledger{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 8px}
 .ledger>div{border-radius:12px;padding:18px 20px}
 .ledger .yes{background:var(--ok-soft);border:1px solid var(--ok)}
@@ -66,6 +67,12 @@ p{margin:0 0 14px;max-width:68ch}
 dl{display:grid;grid-template-columns:140px 1fr;gap:14px 24px;margin:26px 0 0}
 dt{font-family:var(--head);font-weight:600}
 dd{margin:0}
+.mail{position:relative;display:inline-block}.mail summary{list-style:none;cursor:pointer}.mail summary::-webkit-details-marker{display:none}.mail summary::after{content:" \25BE"}
+.mailmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:5;min-width:240px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.mailmenu a,.mailmenu button{font:inherit;font-size:.93rem;font-weight:500;color:var(--ink);background:none;border:0;text-align:left;padding:9px 10px;border-radius:6px;text-decoration:none;cursor:pointer}
+.mailmenu a:hover,.mailmenu button:hover{background:var(--accent-soft);color:var(--accent)}
+.mailmenu small{color:var(--muted);padding:6px 10px 4px;border-top:1px solid var(--line);margin-top:4px;user-select:all}
+.res-wrap{overflow-x:auto;margin:14px 0 26px}.res{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}.res th,.res td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.95rem}.res th{font-family:var(--head);font-weight:600;background:var(--accent-soft)}
 footer{padding:68px 0 80px;border-top:1px solid var(--line)}
 .small{color:var(--muted);font-size:.9rem;margin-top:26px}
 @media (max-width:680px){.ledger{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:14px}header{padding-top:52px}.menu a{display:none}}
@@ -79,12 +86,11 @@ footer{padding:68px 0 80px;border-top:1px solid var(--line)}
 </div></nav>
 
 <header id="top"><div class="wrap">
-<h1>I build and secure LLM systems, including for Nepali.</h1>
-<p class="sub">Final-year Computer Engineering student at Kathford International College (Tribhuvan University), seeking an AI engineering internship or junior role. I test every system by attacking it, and I publish what that testing shows, good and bad.</p>
+<h1>I build AI that organizations can trust with their data.</h1>
+<p class="sub">Final-year Computer Engineering student seeking an AI engineering internship or junior role. I build security-first AI systems, attack them myself, and publish what the testing shows, good and bad.</p>
 <div class="btns">
-<a class="btn primary" href="https://github.com/aaditya01-oss/OrgMind-Stack">OrgMind AI: start here</a>
-<a class="btn" href="https://github.com/aaditya01-oss/stats_api-fastapi">AI Security Platform repository</a>
-<a class="btn" href="mailto:aadityaghimire48@gmail.com">Email me</a>
+
+
 </div>
 <div class="facts">
 <div><b>~140</b><span>automated tests in OrgMind</span></div>
@@ -97,8 +103,15 @@ footer{padding:68px 0 80px;border-top:1px solid var(--line)}
 <main>
 <section id="orgmind"><div class="wrap">
 <h2>OrgMind AI</h2>
-<p class="tag">Multi-tenant organizational AI platform for Nepal · Active development, 2026</p>
-<p class="lede">An organization uploads its documents and gets an assistant that answers from them in English or Nepali, showing each person only what that person is allowed to read.</p>
+<p class="tag">Security-first, multi-tenant AI platform for Nepali organizations · Active development, 2026</p>
+<p class="lede">One platform that answers from an organization’s documents, reads its scans, runs its support desk and connects its departments, while enforcing who can see what at every step.</p>
+<ul class="caps">
+<li><b>Answers from documents</b>Retrieval-augmented answers in English and Nepali, with sources, limited to what the asker may read.</li>
+<li><b>Reads scans</b>Tesseract OCR and IDP field extraction for scanned English and Nepali documents, including scan-to-fill forms.</li>
+<li><b>Runs support</b>Unresolved questions become tickets with priority, department and customer sentiment, with a code check against duplicates.</li>
+<li><b>Connects departments</b>Tickets route to the handling department and can be handed over with a recorded reason. Staff get direct messages, department groups and live updates.</li>
+<li><b>Proves what happened</b>An ids-only audit log with filters, CSV export and an access-review report.</li>
+</ul>
 <div class="btns"><a class="btn primary" href="https://youtu.be/aXBUktGpBhM">Watch the demo</a><a class="btn" href="https://github.com/aaditya01-oss/OrgMind-Stack">Stack: architecture and one-command setup</a><a class="btn" href="https://github.com/aaditya01-oss/OrgMind">AI engine (Python)</a><a class="btn" href="https://github.com/aaditya01-oss/OrgMind-API">API (.NET 8)</a><a class="btn" href="https://github.com/aaditya01-oss/OrgMind-Frontend">Frontend (React)</a></div>
 
 <h3>How a question travels</h3>
@@ -169,6 +182,32 @@ footer{padding:68px 0 80px;border-top:1px solid var(--line)}
 </div>
 </div></section>
 
+<!-- RESULTS SECTION, HIDDEN UNTIL YOU HAVE REAL NUMBERS.
+To turn it on: 1) replace every [FILL] with a real number from your script, 2) delete the line that starts with the opening comment mark above this text and the closing comment mark at the end of the section, 3) link each Reproduce line to the file in the repository.
+Do not publish any row you have not measured.
+<section id="results"><div class="wrap">
+<h2>Results</h2>
+<p class="lede">Every number here comes from a script in the repository. Run it yourself.</p>
+<h3>AI firewall</h3>
+<div class="res-wrap"><table class="res"><tr><th>Measure</th><th>Result</th></tr>
+<tr><td>Dataset (public injection set + benign set incl. Nepali)</td><td>[FILL] prompts</td></tr>
+<tr><td>Detection rate (recall)</td><td>[FILL] %</td></tr>
+<tr><td>Precision</td><td>[FILL] %</td></tr>
+<tr><td>False-positive rate</td><td>[FILL] %</td></tr>
+<tr><td>Latency p50 / p95</td><td>[FILL] ms / [FILL] ms</td></tr>
+<tr><td>Compared against</td><td>[FILL] detector name and its scores</td></tr>
+<tr><td>Obfuscated attacks caught (homoglyphs, leetspeak, typos)</td><td>[FILL] %</td></tr>
+</table></div>
+<p>Reproduce: [FILL] link to the evaluation folder in the repository.</p>
+<h3>OrgMind retrieval</h3>
+<div class="res-wrap"><table class="res"><tr><th>Question language</th><th>Questions</th><th>Recall@5</th><th>MRR</th></tr>
+<tr><td>English</td><td>[FILL]</td><td>[FILL]</td><td>[FILL]</td></tr>
+<tr><td>Nepali</td><td>[FILL]</td><td>[FILL]</td><td>[FILL]</td></tr>
+<tr><td>Nepali question, English document</td><td>[FILL]</td><td>[FILL]</td><td>[FILL]</td></tr>
+</table></div>
+<p>Reproduce: [FILL] link to the evaluation folder in the repository.</p>
+</div></section>
+END OF HIDDEN RESULTS SECTION -->
 <section id="stack"><div class="wrap">
 <h2>Stack</h2>
 <dl>
@@ -185,10 +224,10 @@ footer{padding:68px 0 80px;border-top:1px solid var(--line)}
 <h2>Let’s talk, or break something of mine.</h2>
 <p class="lede" style="margin-top:14px">I am looking for an AI engineering internship or junior role on LLM systems and their security. Found a prompt that gets past my firewall? Send it to me.</p>
 <div class="btns">
-<a class="btn primary" href="mailto:aadityaghimire48@gmail.com">aadityaghimire48@gmail.com</a>
+<details class="mail"><summary class="btn primary">Email me</summary><div class="mailmenu"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=aadityaghimire48@gmail.com&amp;su=Hello%20Aaditya" target="_blank" rel="noopener">Open in Gmail</a><a href="mailto:aadityaghimire48@gmail.com">Open in your mail app</a><button type="button" data-copy="aadityaghimire48@gmail.com">Copy address</button><small>aadityaghimire48@gmail.com</small></div></details>
 <a class="btn" href="https://github.com/aaditya01-oss">GitHub</a>
 </div>
-<p class="small">Bhaktapur, Nepal · Nepali (native), English (professional)</p>
+<p class="small">B.E. Computer Engineering, Kathford International College (Tribhuvan University) · Bhaktapur, Nepal · Nepali (native), English (professional)</p>
 </div></footer>
 
 <script>
@@ -197,6 +236,17 @@ var root=document.documentElement,btn=document.getElementById("theme");
 try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark"){root.setAttribute("data-theme",s);}}catch(e){}
 function current(){var t=root.getAttribute("data-theme");if(t)return t;return window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
 btn.addEventListener("click",function(){var n=current()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("theme",n);}catch(e){}});
+})();
+</script>
+<script>
+(function(){
+var menus=document.querySelectorAll("details.mail");
+document.addEventListener("click",function(e){menus.forEach(function(m){if(!m.contains(e.target))m.removeAttribute("open");});});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")menus.forEach(function(m){m.removeAttribute("open");});});
+document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+var t=b.getAttribute("data-copy"),old=b.textContent;
+try{navigator.clipboard.writeText(t).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent=old;},1500);});}catch(err){b.textContent=t;}
+});});
 })();
 </script>
 </body>
