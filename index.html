@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aaditya Ghimire · AI Engineer · LLM Systems and Security</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F7FB;--surface:#FFFFFF;--ink:#0B1B3A;--muted:#52607A;--line:#D9DFEA;--accent:#2349C9;--accent-soft:#E6ECFD;--ok:#136C3E;--open:#8B5A00;--open-soft:#FFF4DC;--ok-soft:#E4F5EB;
+--head:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080D1A;--surface:#101829;--ink:#EDF1FA;--muted:#9AA7C0;--line:#222E47;--accent:#8EA8FF;--accent-soft:#17213F;--ok:#63D493;--open:#F2BC52;--open-soft:#2A2110;--ok-soft:#0F2A1B}}
+:root[data-theme="dark"]{--bg:#080D1A;--surface:#101829;--ink:#EDF1FA;--muted:#9AA7C0;--line:#222E47;--accent:#8EA8FF;--accent-soft:#17213F;--ok:#63D493;--open:#F2BC52;--open-soft:#2A2110;--ok-soft:#0F2A1B}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--head);margin:0;line-height:1.12}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--head);font-weight:800;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.menu{display:flex;align-items:center;gap:22px;font-weight:500;font-size:.95rem}
+.menu a{color:var(--muted);text-decoration:none}
+.menu a:hover{color:var(--accent)}
+#theme{font:inherit;font-weight:500;font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+#theme:hover{border-color:var(--accent)}
+header{padding:84px 0 64px}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;letter-spacing:-.03em;max-width:15ch}
+.sub{font-size:1.15rem;color:var(--muted);max-width:56ch;margin:24px 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-weight:600;font-size:.97rem;text-decoration:none;padding:11px 18px;border-radius:8px;border:1px solid var(--ink);color:var(--ink);background:transparent}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary:hover{opacity:.9;color:var(--surface)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:52px;border-top:1px solid var(--line)}
+.facts div{padding:18px 16px 0 0}
+.facts b{display:block;font-family:var(--head);font-size:1.55rem;letter-spacing:-.02em}
+.facts span{font-size:.88rem;color:var(--muted)}
+section{padding:68px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.8rem,4.6vw,2.6rem);font-weight:800;letter-spacing:-.025em}
+.tag{color:var(--muted);margin:8px 0 18px;font-size:.98rem}
+.lede{font-size:1.1rem;max-width:62ch;margin:0 0 26px}
+h3{font-size:1.15rem;font-weight:600;margin:36px 0 10px}
+p{margin:0 0 14px;max-width:68ch}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0;padding:0;list-style:none;font-family:var(--head);font-weight:600;font-size:.92rem}
+.flow li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;line-height:1.3}
+.flow li small{display:block;font-family:var(--body);font-weight:400;font-size:.8rem;color:var(--muted);margin-top:2px}
+.flow li.gate{border-color:var(--accent);background:var(--accent-soft)}
+.note{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:18px 20px;margin:26px 0;max-width:none}
+.note b{font-family:var(--head)}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 8px}
+.ledger>div{border-radius:12px;padding:18px 20px}
+.ledger .yes{background:var(--ok-soft);border:1px solid var(--ok)}
+.ledger .no{background:var(--open-soft);border:1px solid var(--open)}
+.ledger h4{font-size:1rem;margin-bottom:10px}
+.ledger .yes h4{color:var(--ok)}.ledger .no h4{color:var(--open)}
+.ledger ul{list-style:none;margin:0;padding:0;font-size:.95rem;line-height:1.5}
+.ledger li{padding:5px 0 5px 24px;position:relative}
+.ledger .yes li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+.ledger .no li::before{content:"○";position:absolute;left:0;color:var(--open);font-weight:700}
+dl{display:grid;grid-template-columns:140px 1fr;gap:14px 24px;margin:26px 0 0}
+dt{font-family:var(--head);font-weight:600}
+dd{margin:0}
+footer{padding:68px 0 80px;border-top:1px solid var(--line)}
+.small{color:var(--muted);font-size:.9rem;margin-top:26px}
+@media (max-width:680px){.ledger{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:14px}header{padding-top:52px}.menu a{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="#top">Aaditya Ghimire</a>
+<div class="menu"><a href="#orgmind">OrgMind AI</a><a href="#security">Security Platform</a><a href="#stack">Stack</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Switch colour theme">Theme</button></div>
+</div></nav>
+
+<header id="top"><div class="wrap">
+<h1>I build and secure LLM systems, including for Nepali.</h1>
+<p class="sub">Final-year Computer Engineering student at Kathford International College (Tribhuvan University), seeking an AI engineering internship or junior role. I test every system by attacking it, and I publish what that testing shows, good and bad.</p>
+<div class="btns">
+<a class="btn primary" href="https://github.com/aaditya01-oss/OrgMind-Stack">OrgMind AI: start here</a>
+<a class="btn" href="https://github.com/aaditya01-oss/stats_api-fastapi">AI Security Platform repository</a>
+<a class="btn" href="mailto:aadityaghimire48@gmail.com">Email me</a>
+</div>
+<div class="facts">
+<div><b>~140</b><span>automated tests in OrgMind</span></div>
+<div><b>41</b><span>tests in the security API</span></div>
+<div><b>15 → 2</b><span>CVEs after image scanning</span></div>
+<div><b>EN + नेपाली</b><span>OCR, retrieval and screening</span></div>
+</div>
+</div></header>
+
+<main>
+<section id="orgmind"><div class="wrap">
+<h2>OrgMind AI</h2>
+<p class="tag">Multi-tenant organizational AI platform for Nepal · Active development, 2026</p>
+<p class="lede">An organization uploads its documents and gets an assistant that answers from them in English or Nepali, showing each person only what that person is allowed to read.</p>
+<div class="btns"><a class="btn primary" href="https://youtu.be/aXBUktGpBhM">Watch the demo</a><a class="btn" href="https://github.com/aaditya01-oss/OrgMind-Stack">Stack: architecture and one-command setup</a><a class="btn" href="https://github.com/aaditya01-oss/OrgMind">AI engine (Python)</a><a class="btn" href="https://github.com/aaditya01-oss/OrgMind-API">API (.NET 8)</a><a class="btn" href="https://github.com/aaditya01-oss/OrgMind-Frontend">Frontend (React)</a></div>
+
+<h3>How a question travels</h3>
+<ul class="flow">
+<li>React site<small>talks only to the API</small></li>
+<li>ASP.NET Core 8 API<small>auth, roles, organization scoping</small></li>
+<li class="gate">Python AI engine (private)<small>injection and PII screening</small></li>
+<li>PostgreSQL + pgvector<small>SQL filtered by organization and permission</small></li>
+<li class="gate">Groq LLM<small>receives only passages this person may read</small></li>
+</ul>
+
+<h3>Engineering decisions</h3>
+<p><b>Permissions are enforced in the query, not in the prompt.</b> Retrieval is a cosine search whose SQL is filtered by organization, document visibility (anyone, signed-in, staff, one department, admins) and the asker’s access. The model cannot leak a passage it never receives.</p>
+<p><b>Sign-ins can be revoked instantly.</b> Every JWT carries a session counter that is checked against the database, so changing a role, department or password cancels old tokens at once.</p>
+<p><b>Nepali is a first-class language.</b> Tesseract OCR for scanned English and Nepali documents, multilingual-e5-small embeddings (384 dimensions), and prompt-injection patterns in English, Nepali and romanized Nepali after Unicode normalization.</p>
+<p><b>Sensitive data is handled deliberately.</b> Sensitive form answers are encrypted at rest with AES-256-GCM and revealed only through an audited action. The audit log stores ids, never message text, and supports CSV export and an access-review report.</p>
+<p><b>Tests that touch a real database.</b> About 140 automated tests, including ones that start a real PostgreSQL with Testcontainers, which caught database-rule bugs that in-memory tests missed. One <code>docker compose</code> command starts the whole stack.</p>
+
+<div class="note"><b>The trust boundary, stated plainly.</b> Documents, embeddings and logs stay on infrastructure the organization controls. The one deliberate exception is the language model: each question and a few retrieved passages are sent to a hosted model. I reduce that exposure by replacing Nepal-specific personal data (phone, PAN, citizenship and bank numbers) with placeholders before the call and restoring them afterwards. That is pattern-based, so it misses names and free-text secrets. Organizations that cannot accept a hosted model can switch to a local open-weight model on their own server, trading some answer quality (especially in Nepali) and hardware cost for full data control.</div>
+
+<div class="ledger">
+<div class="yes"><h4>Verified</h4><ul>
+<li>About 140 automated tests, including real-PostgreSQL tests</li>
+<li>Tenant and permission filtering enforced in SQL</li>
+<li>Evaluation scripts for retrieval, Nepali questions and security</li>
+<li>Langfuse monitoring on AI calls</li>
+</ul></div>
+<div class="no"><h4>In progress</h4><ul>
+<li>Published retrieval metrics (recall@k, MRR by language)</li>
+<li>Rule that keeps confidential documents away from external models (planned)</li>
+<li>Encryption beyond sensitive form answers, plus key rotation</li>
+<li>Production hardening: bot protection is off in the Docker stack and CORS is set for local use</li>
+<li>Answers can still be wrong</li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="security"><div class="wrap">
+<h2>AI Security Platform</h2>
+<p class="tag">Python · FastAPI · Kafka · scikit-learn · MLflow · Docker · Azure · GitHub Actions</p>
+<p class="lede">Three layers of defense, each attacked after it was built: the API, the model pipeline, and the LLM itself.</p>
+<div class="btns"><a class="btn primary" href="https://github.com/aaditya01-oss/stats_api-fastapi">View repository</a></div>
+
+<h3>1. A hardened API</h3>
+<p>FastAPI with JWT authentication, per-IP rate limiting and request-ID logging, covered by 41 pytest tests. The CI pipeline lints, tests and scans the Docker image with Trivy, blocking any HIGH or CRITICAL vulnerability that has a fix. The scan cut the image from 15 CVEs to 2, including replacing python-jose to remove CVE-2024-23342; the 2 accepted CVEs are documented with reasons. It runs on Azure Container Apps with its signing key in Key Vault, read through a managed identity, so no secret sits in code or in the image.</p>
+
+<h3>2. Fraud detection I tried to fool</h3>
+<p>A real-time pipeline on Kafka with an Isolation Forest, run locally with Docker Compose. I crafted transactions that look normal and the model alone caught none of them. Adding a velocity check as a second layer caught all of them on my synthetic test data. One model is one point of failure.</p>
+
+<h3>3. An AI firewall in front of an LLM</h3>
+<p>Screens prompts for prompt injection and role-play jailbreaks with 12 regex rules plus semantic similarity (all-MiniLM-L6-v2) against 20 known attack patterns. Deployed on Azure, with every decision written to an audit database and shown on a dashboard.</p>
+
+<div class="ledger">
+<div class="yes"><h4>Verified</h4><ul>
+<li>41 API tests; CI blocks fixable HIGH and CRITICAL CVEs</li>
+<li>Secrets via Key Vault and managed identity</li>
+<li>Fraud model missed crafted attacks until the second layer was added</li>
+<li>Firewall checked against a small set of hand-written prompts</li>
+</ul></div>
+<div class="no"><h4>Not yet measured</h4><ul>
+<li>Firewall detection rate, false-positive rate and latency on a public benchmark</li>
+<li>Comparison with an existing detector</li>
+<li>The 0.7 similarity threshold is hand-tuned</li>
+<li>Obfuscated attacks (character substitution, typos) get through</li>
+<li>No coverage yet of data exfiltration, PII leakage or output filtering</li>
+<li>Fraud result is on synthetic data I wrote myself</li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="stack"><div class="wrap">
+<h2>Stack</h2>
+<dl>
+<dt>AI</dt><dd>RAG, sentence-transformers, multilingual embeddings, pgvector, LangGraph, LangChain, Tesseract, PyMuPDF, scikit-learn, MLflow</dd>
+<dt>Backend</dt><dd>FastAPI, ASP.NET Core 8, Entity Framework Core, SignalR, PostgreSQL, Kafka</dd>
+<dt>Security</dt><dd>JWT with session revocation, role-based access, multi-tenancy, AES-256-GCM, audit logging, rate limiting, PII and prompt-injection screening</dd>
+<dt>Delivery</dt><dd>Docker, GitHub Actions, Trivy, Azure Container Apps and Key Vault, pytest, xUnit, Testcontainers</dd>
+<dt>Languages</dt><dd>Python, C#, JavaScript, SQL, C</dd>
+</dl>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+<h2>Let’s talk, or break something of mine.</h2>
+<p class="lede" style="margin-top:14px">I am looking for an AI engineering internship or junior role on LLM systems and their security. Found a prompt that gets past my firewall? Send it to me.</p>
+<div class="btns">
+<a class="btn primary" href="mailto:aadityaghimire48@gmail.com">aadityaghimire48@gmail.com</a>
+<a class="btn" href="https://github.com/aaditya01-oss">GitHub</a>
+</div>
+<p class="small">Bhaktapur, Nepal · Nepali (native), English (professional)</p>
+</div></footer>
+
+<script>
+(function(){
+var root=document.documentElement,btn=document.getElementById("theme");
+try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark"){root.setAttribute("data-theme",s);}}catch(e){}
+function current(){var t=root.getAttribute("data-theme");if(t)return t;return window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+btn.addEventListener("click",function(){var n=current()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("theme",n);}catch(e){}});
+})();
+</script>
+</body>
+</html>
